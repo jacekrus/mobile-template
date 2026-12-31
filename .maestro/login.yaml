@@ -1,0 +1,21 @@
+appId: com.example.luma
+---
+- launchApp
+- runFlow:
+    when:
+      visible: "Sign out"
+    commands:
+      - tapOn: "Sign out"
+- tapOn:
+    id: email
+- inputText: "${TEST_EMAIL}"
+- tapOn:
+    id: password
+- inputText: "${TEST_PASSWORD}"
+- hideKeyboard
+- tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: "Hello, .*"
+    timeout: 20000
+- tapOn: "Sign out"
+- assertVisible: "Welcome back"
